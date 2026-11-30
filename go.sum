@@ -18,8 +18,8 @@ github.com/alrusov/loadavg v0.1.6 h1:dnq73CX2DBQ5XP+eWvmF3DzBLm7Qwnz23+BllEyKGng
 github.com/alrusov/loadavg v0.1.6/go.mod h1:wF1t1fzJNM0wyJV/j1lrTcdWWzjOymD0E9GPUxoIpMA=
 github.com/alrusov/log v0.1.40 h1:hiQpMlziQNqMLLLHUleGDy6syjSq/9exd0v3oOv1xKw=
 github.com/alrusov/log v0.1.40/go.mod h1:eEO7A7mQtESeCwQL6lhoXJ+LNaySNmgdrC61Vi6PaXE=
-github.com/alrusov/misc v1.1.37 h1:jBJ2W90IPnIXsaUN7+K/RVo0Iye3fzREdw99RCh2qRg=
-github.com/alrusov/misc v1.1.37/go.mod h1:aywGHDQnyJW+lvqeAowtJ7kiVFs1KbLpcpZ87zKvEBE=
+github.com/alrusov/misc v1.1.40 h1:Xbqi9I49OYqCEbOYaVcnzdcP6tSmg0jpOeR1lnasCdQ=
+github.com/alrusov/misc v1.1.40/go.mod h1:aywGHDQnyJW+lvqeAowtJ7kiVFs1KbLpcpZ87zKvEBE=
 github.com/alrusov/panic v0.1.16 h1:zRwyDxavX3w/cnlX1aW3remDMAEEwMjs+BtjgxZND5A=
 github.com/alrusov/panic v0.1.16/go.mod h1:Un623hbV6QjGY3GNBoquVzP6lo3nEDJdDb3aanu44Ro=
 github.com/alrusov/stdhttp v0.1.128 h1:JzJYqpovpmXgkPM4yBuxBnE0eVg2PrWc1S+M+46PlxY=

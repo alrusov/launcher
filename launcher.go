@@ -43,7 +43,7 @@ var (
 func Go(a Application, cfg any) {
 	defaultConfig, _ := misc.AbsPath(fmt.Sprintf("%s/%s.toml", misc.AppExecPath(), misc.AppName()))
 
-	flagEnvFiles := flag.String("env", "", "Environment files to use")
+	flagEnvFiles := flag.String("env", "", "Comma separated environment files to use instead of the default chain (any error is fatal)")
 	flagConfigFile := flag.String("config", defaultConfig, "Configuration file to use")
 	flagVersion := flag.Bool("version", false, "Daemon version")
 	flagDumpPanicIDs := flag.Bool("dump-panic-ids", false, "Dump panic IDs to log with ALERT level")
@@ -95,25 +95,19 @@ func Go(a Application, cfg any) {
 		return // formally for validators
 	}
 
-	envFiles := []string{".env", ".env-local"}
-	stdEnv := true
+	files := envFiles
+	strict := false
 
 	if len(*flagEnvFiles) != 0 {
-		envFiles = strings.Split(*flagEnvFiles, ",")
-		stdEnv = false
+		files = strings.Split(*flagEnvFiles, ",")
+		strict = true
 	}
 
-	for _, fn := range envFiles {
-		fn = strings.TrimSpace(fn)
-		if fn == "" {
-			continue
-		}
-		if err := misc.LoadEnv(fn); err != nil && !stdEnv {
-			log.Message(log.ALERT, "Incorrect environment file: %s", err)
-			misc.StopApp(misc.ExIncorrectConfigFile)
-			misc.Exit()
-			return // formally for validators
-		}
+	if err := loadEnvFiles(files, strict); err != nil {
+		log.Message(log.ALERT, "Incorrect environment file: %s", err)
+		misc.StopApp(misc.ExIncorrectConfigFile)
+		misc.Exit()
+		return // formally for validators
 	}
 
 	if err := config.LoadFile(cfgFile, cfg); err != nil {
