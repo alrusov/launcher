@@ -12,8 +12,13 @@ import (
 
 //----------------------------------------------------------------------------------------------------------------------------//
 
-// DefaultEnvFiles -- the standard chain: global overrides, service overrides, multihost layer, template with defaults.
-// Earlier files win: the layer and the template contain only NAME=${NAME-default} for variables that may be overridden.
+// DefaultEnvFiles -- the standard chain in the loading order: global overrides, service overrides, multihost layer,
+// template with defaults.
+//
+// The loading order is not the priority. Priority: .env-local > .env > layer > template.
+//   - .env and .env-local contain plain assignments NAME=value: the later one wins, so .env-local overrides .env;
+//   - the layer and the template contain only NAME=${NAME-default}: they fill in what is not set yet,
+//     so they never override .env and .env-local.
 var DefaultEnvFiles = []string{
 	".env",
 	".env-local",
